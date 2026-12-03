@@ -1,0 +1,78 @@
+HOW TO EDIT YOUR WEBSITE  (built from layout v2.indd)
+====================================================
+
+OPEN IT
+1. VS Code > File > Open Folder > choose this "site" folder
+2. Right-click index.html > "Open with Live Server"
+   (videos and the soundtrack need Live Server; double-clicking the file is not enough)
+
+THE PAGES (one HTML file each)
+index.html                 Homepage (+ the hover images: layout pages 1-7)
+about.html                 About (page 8)
+contact.html               Contact (page 9)
+punctuation-posters.html   page 10
+the-notebook.html          page 11
+cognition-in-motion.html   page 12
+lrb-newspaper.html         pages 13-15 (one page, the right side scrolls)
+diwa.html                  page 16
+gratis.html                page 17
+
+THE OTHER FILES
+style.css    how it looks (fonts, sizes, colours). The same file for every page.
+script.js    what moves (hover, video controls, scrolling). You don't need to touch it.
+img/         images (WebP)
+video/       videos (MP4) + the Cognition soundtrack (MP3)
+fonts/       Red Hat Mono
+
+
+THE IDEA
+Every page is 1440 x 900, like your InDesign pages.
+Every element uses the InDesign numbers:
+   style="left: 50px; top: 38px; width: 475px;"
+           X           Y          W
+The width always fills the browser window. When the window is shorter or taller
+than fullscreen (tabs, address bar), script.js moves things up or down:
+   top third of the page     -> keeps its distance from the top
+   bottom third              -> keeps its distance from the bottom
+   middle                    -> moves proportionally
+Things with the same data-block="name" move together (a video + its controls,
+the Notebook list + photo). Add data-block="something" to keep elements together.
+
+
+QUICK RECIPES
+-------------
+
+Change a text
+  Open the page > Cmd+F > change the words.
+  Texts with class="... lines" have their line breaks copied from InDesign (<br>).
+  If you change the text, move the <br> tags, or delete them and remove the
+  word "lines" from the class: then the text wraps by itself.
+
+Move something
+  Copy X and Y from InDesign (reference point: top-left square) into left and top.
+  For text, InDesign measures the frame and the browser measures the letters a bit
+  differently, so check the result and nudge "top" a few px if needed.
+
+Change an image
+  Put the new image in img/ (WebP, about 2000 px), then change src="img/...".
+
+Add a photo to The Notebook
+  the-notebook.html: add a line in the list
+     <button data-photo="my-photo">MY PHOTO TITLE<span class="line"></span></button>
+  and a line in the photo area
+     <img id="my-photo" src="img/notebook/my-photo.webp" alt="My Photo Title">
+  (data-photo and id must be the same word)
+
+Change the start volume
+  script.js > START_VOLUME (0 to 18). Now 11 = medium.
+
+PDF download (About page)
+  Put your PDF portfolio in this folder, then in about.html change href="#"
+  to href="your-file-name.pdf".
+
+
+GOOD TO KNOW
+- Browsers block sound until you click. On Cognition in Motion the videos start
+  by themselves (silent); the soundtrack starts when you press play.
+- Fullscreen on Cognition in Motion shows the three screens side by side.
+- Something broke? Cmd+Z until it works again.

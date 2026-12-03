@@ -1,0 +1,523 @@
+/* =====================================================================
+   STYLE.CSS — how the website LOOKS (the same file for every page)
+
+   THE BIG IDEA
+   Every page is a 1440 x 900 px "stage", exactly like your InDesign
+   pages in layout v2. Every element is placed with the numbers from
+   InDesign:   left = X   top = Y   width = W   height = H
+   script.js then scales the stage so it fits any screen.
+
+   HOW CSS WORKS (30 seconds)
+       .title {              <- WHICH thing (everything with class="title")
+         font-size: 49px;    <- WHAT : the value ;
+       }
+   Text between  / *  and  * /  is a comment.
+
+   THIS FILE HAS 6 PARTS
+   1. Settings (colours, font)
+   2. Basics + the stage
+   3. Text styles (one per InDesign text style)
+   4. Homepage hover images
+   5. Video controls (fullscreen, play/pause, volume)
+   6. Page-specific things (The Notebook, LRB Newspaper)
+   7. The intro on the homepage (yellow screen + underlines)
+   8. The fade between pages
+   ===================================================================== */
+
+
+
+/* =====================================================================
+   1. SETTINGS
+   ===================================================================== */
+:root {
+  --paper: #FFFFFF;   /* background */
+  --ink:   #000000;   /* text, lines, icons */
+}
+
+/* Your font: Red Hat Mono (the same file InDesign used) */
+@font-face {
+  font-family: "Red Hat Mono";
+  src: url("fonts/RedHatMono.ttf");
+  font-weight: 300 700;     /* Light 300 · Regular 400 · Medium 500 · SemiBold 600 · Bold 700 */
+}
+
+
+
+/* =====================================================================
+   2. BASICS + THE STAGE
+   ===================================================================== */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Red Hat Mono", monospace;
+  overflow: hidden;            /* one page = one screen, no page scrolling */
+}
+
+/* the body centres the stage on the screen */
+body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+/* THE STAGE = one InDesign page, 1440 px wide.
+   zoom (script.js) makes 1440 px = the width of your window.
+   The height follows the window; script.js moves things up or down:
+   near the top = stays, near the bottom = follows the bottom, middle = proportional. */
+.stage {
+  position: relative;
+  flex: none;
+  width: 1440px;
+  height: 900px;
+  zoom: var(--zoom, 1);
+}
+
+/* InDesign word spacing 70 %: a space in Red Hat Mono is 0.6 em wide, 70 % of that = 0.42 em */
+.stage, .stage * {
+  word-spacing: -0.18em;
+}
+
+/* everything on the stage is placed with left / top / width / height */
+.stage > * {
+  position: absolute;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, video {
+  display: block;
+}
+
+
+
+/* =====================================================================
+   3. TEXT STYLES
+   Each class = one text style from layout v2.
+   font-size = the pt size in InDesign, line-height = the leading.
+   (The "top" numbers in the HTML are set so the letters sit exactly
+   where they sit in InDesign.)
+   ===================================================================== */
+
+/* "Mikee Santos" big — Bold 80 pt */
+.name-big {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 96px;
+  white-space: nowrap;
+}
+
+/* About / Contact on the homepage — Bold 49 pt, right aligned */
+.nav-big {
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 58.8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* the project list on the homepage — Medium 25 pt, leading 60 pt */
+.project-list {
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 60px;
+}
+.project-list a {
+  display: block;
+  width: max-content;
+}
+
+/* project page titles — Bold 49 pt */
+.title {
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 58.8px;
+  white-space: nowrap;
+}
+
+/* "Mikee" top right on project pages — Bold 18 pt, right aligned */
+.mikee {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 21.6px;
+  text-align: right;
+  white-space: nowrap;
+  background: var(--paper);   /* stays readable when the LRB newspaper scrolls under it */
+}
+
+/* descriptions under the projects — Medium 20 pt */
+.description {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* About page */
+.about-big   { font-size: 34px; font-weight: 500; line-height: 40.8px; }
+.about-text  { font-size: 17px; font-weight: 500; line-height: 20.4px; text-align: right; }
+.about-list  { font-size: 18px; font-weight: 500; line-height: 21.6px; }
+.about-small { font-size: 16px; font-weight: 500; line-height: 19.2px; white-space: nowrap; }
+.about-tiny  { font-size: 12px; font-weight: 500; line-height: 20px;   white-space: nowrap; }
+
+/* Contact page */
+.email { font-size: 22px; font-weight: 600; line-height: 26.4px; text-align: right; white-space: nowrap; }
+.open  { font-size: 19px; font-weight: 400; line-height: 22.8px; text-align: right; white-space: nowrap; }
+
+/* Cognition in Motion: screen names + small texts */
+.label { font-size: 16px;   font-weight: 500; line-height: 19.2px; white-space: nowrap; }
+.small { font-size: 13.6px; font-weight: 500; line-height: 16.32px; }
+
+/* "lines" = the line breaks are copied from InDesign (the <br> tags),
+   so every line breaks exactly where it breaks in your layout.
+   Changing a text? Move the <br> tags, or delete them all and remove
+   the word "lines" from the class, then the text flows by itself. */
+.lines {
+  white-space: nowrap;
+}
+
+/* HOVER UNDERLINE: every clickable text has its words in <span class="u">.
+   Hover it = a thin line grows from the centre of the text out to both ends,
+   and stays while the mouse is on it. Mouse away = it goes back to the centre.
+   Faster than the intro (0.2 s instead of 1 s). */
+.u {
+  background-image: linear-gradient(currentColor, currentColor);   /* the line */
+  background-repeat: no-repeat;
+  background-position: 50% calc(100% - 0.12em);                     /* centred, just under the letters */
+  background-size: 0% 1px;                                          /* 0 % wide = hidden */
+  transition: background-size 0.2s cubic-bezier(0.08, 0.82, 0.17, 1);
+}
+a:hover .u,
+button:hover .u,
+button.pinned .u {          /* The Notebook: the clicked title keeps its line */
+  background-size: 100% 1px;                                        /* full width */
+}
+
+
+
+/* =====================================================================
+   4. HOMEPAGE HOVER IMAGES
+   Each project has a group of images (class="hover-group").
+   They are hidden, and appear when you hover the project title.
+   ===================================================================== */
+.hover-group {
+  inset: 0;
+  pointer-events: none;      /* the mouse goes "through" the images */
+  opacity: 0;                /* hidden */
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;   /* fades in and out in 0.2 s, like the hover underline */
+}
+.hover-group.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.hover-group img {
+  position: absolute;
+  object-fit: cover;
+}
+
+
+
+/* =====================================================================
+   5. VIDEO CONTROLS
+   [fullscreen]   [play / pause]   [volume: ılıılıılı]
+   The icons are the same shapes you drew in InDesign.
+   ===================================================================== */
+.control {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+.control svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* play and pause share one button: only one icon shows at a time */
+.play-button .icon-pause            { display: none; }
+.play-button.playing .icon-play     { display: none; }
+.play-button.playing .icon-pause    { display: block; }
+
+/* VOLUME: 18 lines (short, tall, short ...).
+   Lines under the volume = heavy  ┃
+   Lines above the volume = light  ┊  (dotted)
+   Move the mouse over the lines to change the volume. */
+.volume {
+  cursor: ew-resize;
+}
+.volume span {
+  position: absolute;
+  bottom: 0;
+  width: 1.25px;
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 1.5px, transparent 1.5px 3px);  /* ┊ light, dotted */
+}
+.volume span.on {
+  width: 2.5px;
+  background: var(--ink);                                                                     /* ┃ heavy, solid */
+}
+
+/* the frame around a video (it cuts off what sticks out, like an InDesign frame) */
+.video-frame {
+  overflow: hidden;
+  background: #000;
+}
+.video-frame video,
+.video-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* the video fills its frame */
+  object-position: center;
+}
+.screens > .video-frame {
+  position: absolute;
+}
+
+/* fullscreen view of the three Cognition screens: side by side, on black */
+.screens:fullscreen {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  padding: 2vw;
+  background: #000;
+}
+.screens:fullscreen .video-frame {
+  position: relative !important;
+  flex: 1;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: 3 / 2;
+}
+.screens:fullscreen video {
+  position: static;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+
+
+/* =====================================================================
+   6. PAGE-SPECIFIC
+   ===================================================================== */
+
+/* ---------- THE NOTEBOOK ---------- */
+.notebook-list {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 43px;
+}
+.notebook-list button {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+/* the line under a title: the same as the homepage hover (the .u rule in part 3) */
+/* the photo area */
+.photo-area {
+  overflow: hidden;
+}
+.photo-area img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  transform: translateX(100%);             /* waiting outside, on the right */
+  visibility: hidden;
+}
+.photo-area img.show {
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(.2, .7, .2, 1);   /* slides in to the left */
+}
+
+/* ---------- LRB NEWSPAPER ---------- */
+/* the right side scrolls, the left side (title + text) stays */
+.scroller {
+  overflow-y: auto;
+  scrollbar-width: none;                   /* hide the scrollbar */
+}
+.scroller::-webkit-scrollbar { display: none; }
+.scroller > * {
+  position: absolute;
+}
+.scroller img {
+  cursor: pointer;             /* the hand: "you can click this" */
+}
+/* the fullscreen view when you click a newspaper page: the whole spread */
+.fullscreen-view {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  background: var(--paper);
+}
+.fullscreen-view.visible {
+  display: flex;                 /* the two pages side by side, centred */
+  align-items: center;
+  justify-content: center;
+  padding: 2vh 2vw;
+  cursor: zoom-out;
+}
+.fullscreen-view .spread {
+  display: flex;                 /* the two pages next to each other */
+  transform-origin: 0 0;         /* script.js zooms it from here */
+}
+.fullscreen-view.zoomed {
+  cursor: grab;
+}
+.fullscreen-view img {
+  max-width: 48vw;               /* each page: half the screen at most */
+  max-height: 96vh;
+  width: auto;
+  height: auto;
+}
+
+/* things that must stay on top (like "Mikee") */
+.on-top {
+  z-index: 10;
+}
+
+
+
+/* =====================================================================
+   7. THE INTRO (homepage, every refresh)
+   a. a yellow screen with your name, it fades away
+   b. every text with class="intro-line" gets an underline:
+      it GROWS from the centre of the text out to both ends,
+      then DISAPPEARS from the centre: a gap opens in the middle
+      and the two ends go last.
+   Change the numbers below to change the timing.
+   ===================================================================== */
+:root {
+  --intro-yellow: #fffb00;
+  --line-grow: 1s;        /* how long an underline takes to grow */
+  --line-hold: 0.3s;      /* how long it stays */
+  --line-hide: 0.8s;      /* how long it takes to disappear */
+}
+
+/* a. the yellow screen */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--intro-yellow);
+  color: var(--ink);
+  transition: opacity 0.33s ease, visibility 0.33s;
+  animation: intro-safety 0s 6s forwards;        /* safety: never blocks the site longer than 6 s */
+}
+.intro span {
+  font-size: calc(80px * var(--zoom, 1));       /* the same size as your name on the homepage */
+  font-weight: 700;
+  line-height: 1;
+  word-spacing: -0.18em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.33s ease;
+}
+.intro.name-in span { opacity: 1; }              /* the name fades in */
+
+/* the intro was already seen (you came back to the homepage by clicking): no intro */
+.no-intro .intro { display: none; }
+.no-intro .intro-line { color: var(--ink) !important; }
+.intro.gone {                                     /* the screen fades away */
+  opacity: 0;
+  visibility: hidden;
+}
+@keyframes intro-safety { to { opacity: 0; visibility: hidden; } }
+
+/* b. the underlines.
+   Each underline is two halves: ::before = left half, ::after = right half. */
+.intro-line {
+  position: relative;
+}
+.intro-line::before,
+.intro-line::after {
+  content: "";
+  position: absolute;
+  bottom: 0.12em;                 /* just under the letters */
+  height: 1px;
+  width: 50%;
+  background: var(--ink);
+  clip-path: inset(0 0 0 100%);   /* hidden */
+  pointer-events: none;
+}
+.intro-line::before { left: 0;  clip-path: inset(0 0 0 100%); }
+.intro-line::after  { right: 0; clip-path: inset(0 100% 0 0); }
+
+/* when the yellow screen is gone, the lines play (each with its own small delay, --d) */
+.lines-play .intro-line::before {
+  animation: line-left calc(var(--line-grow) + var(--line-hold) + var(--line-hide)) var(--d, 0s) both;
+}
+.lines-play .intro-line::after {
+  animation: line-right calc(var(--line-grow) + var(--line-hold) + var(--line-hide)) var(--d, 0s) both;
+}
+/* left half: grows from the centre to the left end, then hides from the centre to the left end */
+@keyframes line-left {
+  0%   { clip-path: inset(0 0 0 100%);  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }  /* starts slowly from the centre, then opens up */
+  48%  { clip-path: inset(0 0 0 0); }
+  62%  { clip-path: inset(0 0 0 0);     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }     /* slow, fast, slow */
+  100% { clip-path: inset(0 100% 0 0); }
+}
+/* right half: the mirror */
+@keyframes line-right {
+  0%   { clip-path: inset(0 100% 0 0);  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  48%  { clip-path: inset(0 0 0 0); }
+  62%  { clip-path: inset(0 0 0 0);     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+
+/* the texts fade in while their lines grow */
+/* (the COLOUR fades, not the opacity: with opacity the underline,
+   which sits inside the text, would be invisible while it starts) */
+.intro-playing .intro-line { color: transparent; }
+.lines-play .intro-line {
+  animation: text-in 0.8s calc(var(--d, 0s) + 0.25s) ease-out both;
+}
+@keyframes text-in { from { color: transparent; } to { color: var(--ink); } }
+
+/* people who switched off animations on their computer: no intro */
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .intro-playing .intro-line { color: var(--ink); }
+  .intro-line::before, .intro-line::after { display: none; }
+}
+
+
+
+/* =====================================================================
+   8. GOING TO ANOTHER PAGE: a quick fade (0.1 s)
+   The page fades out when you click a link, the new page fades in.
+   ===================================================================== */
+body {
+  animation: page-in 0.1s ease both;
+}
+body.leaving {
+  animation: page-out 0.1s ease both;
+}
+@keyframes page-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes page-out { from { opacity: 1; } to { opacity: 0; } }

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mikee Santos — Portfolio</title>
+<style>
+  /* =================================================================
+     PORTFOLIO PDF — one A4 page, portrait, 0.4 cm margins.
+     Same font, colours and rules as the website:
+     Red Hat Mono, black on white, tight word spacing (InDesign 70 %),
+     thin 1-line underlines like the hover effect.
+     ================================================================= */
+  @font-face { font-family: "Red Hat Mono"; src: url("fonts/RedHatMono-500.ttf"); font-weight: 500; }
+  @font-face { font-family: "Red Hat Mono"; src: url("fonts/RedHatMono-600.ttf"); font-weight: 600; }
+  @font-face { font-family: "Red Hat Mono"; src: url("fonts/RedHatMono-700.ttf"); font-weight: 700; }
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #000; --paper: #fff; --hair: 0.25pt; }
+
+  html, body { width: 210mm; height: 297mm; background: var(--paper); }
+  body { position: relative; overflow: hidden; }
+  body {
+    font-family: "Red Hat Mono", monospace;
+    color: var(--ink);
+    word-spacing: -0.18em;
+  }
+
+  /* the 0.4 cm margin on all sides */
+  .page {
+    position: absolute;
+    left: 4mm; top: 4mm; right: 4mm; bottom: 4mm;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  /* ---------- HEADER: like the homepage ---------- */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .name {
+    font-size: 34pt;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-left: -0.6mm;
+  }
+  .head-right {
+    font-size: 7.5pt;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: right;
+    padding-top: 1mm;
+  }
+
+  /* ---------- ABOUT: like the About page ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 34mm 34mm;
+    column-gap: 4mm;
+    margin-top: 9mm;
+    padding-bottom: 5mm;
+  }
+  .about-big {
+    font-size: 11pt;
+    font-weight: 500;
+    line-height: 1.2;
+    max-width: 118mm;
+  }
+  .about-list {
+    font-size: 7.5pt;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .about-list span { display: block; margin-bottom: 1.6mm; }
+
+  /* ---------- PROJECTS: 2 columns x 3 rows ---------- */
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    column-gap: 6mm;
+  }
+  .project {
+    border-top: var(--hair) solid var(--ink);
+    padding-top: 1.8mm;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .title {
+    font-size: 13pt;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .meta {
+    font-size: 6.5pt;
+    font-weight: 500;
+    text-align: right;
+  }
+  .images {
+    display: flex;
+    gap: 1.5mm;
+    margin-top: 2.5mm;
+    height: 38mm;
+    align-items: flex-start;
+  }
+  .images img {
+    height: 100%;
+    width: auto;
+    display: block;
+    object-fit: cover;
+  }
+  .images.screens3 figure { width: calc((100% - 3mm) / 3); }
+  .images.screens3 img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .label { font-size: 7.5pt; font-weight: 500; line-height: 1.3; margin-top: 0.8mm; }
+  .images.row3 img { width: calc((100% - 3mm) / 3); height: auto; aspect-ratio: 3 / 2; }
+  /* The Notebook: all 12 photos, 4 across, 3 down */
+  .images.grid12 {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5mm;
+  }
+  .images.grid12 img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .desc {
+    max-width: 72mm;             /* about 10-11 words per line */
+    font-size: 6.8pt;
+    font-weight: 500;
+    line-height: 1.32;
+    margin-top: 2.2mm;
+  }
+
+  /* ---------- FOOTER: like the Contact page ---------- */
+  .foot {
+    border-top: var(--hair) solid var(--ink);
+    padding-top: 2mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .small { font-size: 7.5pt; font-weight: 500; line-height: 1.3; }
+  .contact { text-align: right; }
+  .email {
+    font-size: 13pt;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    text-decoration: none;
+    /* the website's hover underline, shown "on" */
+    background: linear-gradient(var(--ink), var(--ink)) no-repeat 50% calc(100% - 0.12em) / 100% var(--hair);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <h1 class="name">Mikee Santos</h1>
+    <div class="head-right">
+      Portfolio 2026<br>
+      BA Graphic Design<br>
+      ArtEZ University of the Arts, Arnhem
+    </div>
+  </header>
+
+  <section class="about">
+    <p class="about-big">
+      I mostly work in print, moving image and typography. My method is to
+      build a clear structure first, then break it on purpose, so the rules
+      behind a design become visible instead of hidden.
+    </p>
+    <div class="about-list">
+      <span>Works with:</span>
+      editorial<br>typography<br>posters<br>photography<br>moving image
+    </div>
+    <div class="about-list">
+      <span>Tools:</span>
+      InDesign<br>Illustrator<br>Photoshop<br>Premiere Pro<br>After Effects<br>Lightroom
+    </div>
+  </section>
+
+  <main class="projects">
+
+    <article class="project">
+      <div class="project-head"><h2 class="title">Punctuation Posters</h2></div>
+      <div class="images">
+        <img src="../img/punctuation/poster-1.webp" alt="">
+        <img src="../img/punctuation/poster-2.webp" alt="">
+        <img src="../img/punctuation/poster-3.webp" alt="">
+      </div>
+      <p class="desc">A series of three typographic posters on brackets, the colon and the question mark, as used in job application forms. Word sizes follow golden-ratio steps.</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head"><h2 class="title">The Notebook</h2></div>
+      <div class="images grid12">
+        <img src="../img/notebook/a-text-on-translating.webp" alt="">
+        <img src="../img/notebook/gangster-emblems.webp" alt="">
+        <img src="../img/notebook/higher-monkeys.webp" alt="">
+        <img src="../img/notebook/is-that-light.webp" alt="">
+        <img src="../img/notebook/kernels-of-corn-as-a-final-offer.webp" alt="">
+        <img src="../img/notebook/puzzle-piece.webp" alt="">
+        <img src="../img/notebook/ransom.webp" alt="">
+        <img src="../img/notebook/scratching-on-this-thing.webp" alt="">
+        <img src="../img/notebook/simple-bells.webp" alt="">
+        <img src="../img/notebook/sometime.webp" alt="">
+        <img src="../img/notebook/sweating-too-much.webp" alt="">
+        <img src="../img/notebook/this-was-not-blank.webp" alt="">
+      </div>
+      <p class="desc">Each photo is a visual translation of one line from Jean-Michel Basquiat’s notebooks.</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head"><h2 class="title">Cognition in Motion</h2></div>
+      <!-- the three screens, each with its name underneath (like the website) -->
+      <div class="images screens3">
+        <figure><img src="../img/cognition/perception.webp" alt=""><figcaption class="label">Perception</figcaption></figure>
+        <figure><img src="../img/cognition/cognition.webp" alt=""><figcaption class="label">Cognition</figcaption></figure>
+        <figure><img src="../img/cognition/organization.webp" alt=""><figcaption class="label">Organization</figcaption></figure>
+      </div>
+      <p class="desc">A three-screen video installation, made within an assigned resolution and frame rate of 600&nbsp;×&nbsp;400&nbsp;px, 16&nbsp;fps. The screens show perception, organization and cognition, with one shared soundtrack.</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head"><h2 class="title">LRB Newspaper</h2></div>
+      <!-- two spreads: pages 1+2 and 3+4 (the nature grows on page 3) -->
+      <div class="images" style="height:34mm">
+        <img src="../img/lrb/page-1.webp" alt="">
+        <img src="../img/lrb/page-2.webp" alt="" style="margin-left:-1.5mm">
+        <img src="../img/lrb/page-3.webp" alt="">
+        <img src="../img/lrb/page-4.webp" alt="" style="margin-left:-1.5mm">
+      </div>
+      <p class="desc">An eight-page broadsheet based on Ian Hacking’s London Review of Books essay “How Shall We Repaint the Kitchen?”, expanded with texts and elements from G.&nbsp;E.&nbsp;R.&nbsp;Lloyd’s Cognitive Variations. Text on a five-column grid, nature growing across the pages on a four-column grid: two structures that overlap, like nature and nurture.</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head"><h2 class="title">Gratis</h2></div>
+      <div class="images">
+        <img src="../img/gratis-still.webp" alt="">
+      </div>
+      <p class="desc">An essay film about objects collected for free on Marktplaats, the Dutch second-hand platform. Each object is filmed alone in a dark studio, while a voice-over in Tagalog, with English subtitles, tells how it was collected and imagines the life it had before. The subtitles use a pixel typeface, made for the CRT television the film was shown on.</p>
+    </article>
+
+    <article class="project">
+      <div class="project-head"><h2 class="title">DIWA</h2></div>
+      <div class="images">
+        <img src="../img/diwa-still.webp" alt="">
+      </div>
+      <p class="desc">An original short film made of still images, taking the photo-novel form of Chris Marker’s La Jetée as a starting point. Diwa can read every mind except his own. Exhausted by it, he wishes to be alone, and wakes up in an empty world. Written, photographed, voiced and edited by Mikee Santos.</p>
+    </article>
+
+  </main>
+
+  <footer class="foot">
+    <p class="small">Mikee Santos<br>Arnhem, Netherlands</p>
+    <div class="contact">
+      <p class="small" style="margin-bottom:1.2mm">Open to internships and collaborations</p>
+      <a class="email" href="mailto:mikeeusui@gmail.com">mikeeusui@gmail.com</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

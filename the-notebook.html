@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Notebook · Mikee Santos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  THE-NOTEBOOK.HTML — layout v2, page 11.
+  hover a title  = the photo slides in from the right
+  leave          = the photo hides
+  click a title  = the photo stays
+  TO ADD A PHOTO: add a <button data-photo="name"> in the list,
+  and an <img id="name" ...> in the photo area (same name).
+-->
+
+<main class="stage">
+
+  <!-- "Mikee" top right = back to the homepage -->
+  <a href="index.html" class="mikee on-top" style="left: 1346px; top: 45.6px; width: 54px;"><span class="u">Mikee</span></a>
+
+  <h1 class="title" style="left: 50px; top: 38.01px;">The Notebook</h1>
+
+  <!-- the list of titles -->
+  <div data-block="content" class="notebook-list" style="left: 9px; top: 149.43px; width: 375px;">
+    <button data-photo="a-text-on-translating"><span class="u">A TEXT ON TRANSLATING</span></button>
+    <button data-photo="gangster-emblems"><span class="u">GANGSTER EMBLEMS</span></button>
+    <button data-photo="higher-monkeys"><span class="u">HIGHER MONKEYS</span></button>
+    <button data-photo="is-that-light"><span class="u">IS THAT LIGHT?</span></button>
+    <button data-photo="kernels-of-corn-as-a-final-offer"><span class="u">KERNELS OF CORN AS A FINAL OFFER</span></button>
+    <button data-photo="puzzle-piece"><span class="u">PUZZLE PIECE</span></button>
+    <button data-photo="ransom"><span class="u">RANSOM</span></button>
+    <button data-photo="scratching-on-this-thing"><span class="u">SCRATCHING ON THIS THING</span></button>
+    <button data-photo="simple-bells"><span class="u">SIMPLE BELLS</span></button>
+    <button data-photo="sometime"><span class="u">SOME TIME</span></button>
+    <button data-photo="sweating-too-much"><span class="u">SWEATING TOO MUCH</span></button>
+    <button data-photo="this-was-not-blank"><span class="u">THIS WAS NOT BLANK</span></button>
+  </div>
+
+  <!-- the photo area (the photos wait here, hidden) -->
+  <div data-block="content" class="photo-area" style="left: 416.3px; top: 198.1px; width: 983.7px; height: 553.4px;">
+    <img id="a-text-on-translating" src="img/notebook/a-text-on-translating.webp" alt="A Text On Translating">
+    <img id="gangster-emblems" src="img/notebook/gangster-emblems.webp" alt="Gangster Emblems">
+    <img id="higher-monkeys" src="img/notebook/higher-monkeys.webp" alt="Higher Monkeys">
+    <img id="is-that-light" src="img/notebook/is-that-light.webp" alt="Is That Light?">
+    <img id="kernels-of-corn-as-a-final-offer" src="img/notebook/kernels-of-corn-as-a-final-offer.webp" alt="Kernels Of Corn As A Final Offer">
+    <img id="puzzle-piece" src="img/notebook/puzzle-piece.webp" alt="Puzzle Piece">
+    <img id="ransom" src="img/notebook/ransom.webp" alt="Ransom">
+    <img id="scratching-on-this-thing" src="img/notebook/scratching-on-this-thing.webp" alt="Scratching On This Thing">
+    <img id="simple-bells" src="img/notebook/simple-bells.webp" alt="Simple Bells">
+    <img id="sometime" src="img/notebook/sometime.webp" alt="Some Time">
+    <img id="sweating-too-much" src="img/notebook/sweating-too-much.webp" alt="Sweating Too Much">
+    <img id="this-was-not-blank" src="img/notebook/this-was-not-blank.webp" alt="This Was Not Blank">
+  </div>
+
+  <p class="description lines" style="left: 50px; top: 783.13px; width: 390px;">
+    Each photo is a visual translation<br>
+    of one line from Jean-Michel<br>
+    Basquiat’s notebooks.
+  </p>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

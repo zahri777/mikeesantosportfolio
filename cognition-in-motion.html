@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cognition in Motion · Mikee Santos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  COGNITION-IN-MOTION.HTML — layout v2, page 12.
+  The three videos start by themselves and loop.
+  The soundtrack loops too: press play (browsers don't allow sound before a click).
+  Volume starts at medium.
+-->
+
+<main class="stage player" data-autoplay>
+
+  <!-- "Mikee" top right = back to the homepage -->
+  <a href="index.html" class="mikee on-top" style="left: 1346px; top: 45.6px; width: 54px;"><span class="u">Mikee</span></a>
+
+  <h1 class="title" style="left: 50px; top: 38.01px;">Cognition in Motion</h1>
+
+  <!-- VIDEO CONTROLS (the icons from your layout): fullscreen · play/pause · volume -->
+  <button data-block="screens" class="control fullscreen-button" aria-label="Fullscreen" style="left: 359px; top: 135.7px; width: 27.65px; height: 16.25px;">
+    <svg viewBox="0 0 27.65 16.25"><path d="M8.45 14.66L1.54 14.68L1.55 7.78L0.01 7.79L0 16.25L8.45 16.23Z M19.2 1.58L26.11 1.57L26.09 8.47L27.63 8.45L27.65 0L19.2 0.01Z"/></svg>
+  </button>
+  <button data-block="screens" class="control play-button" aria-label="Play" style="left: 713.7px; top: 135.7px; width: 19px; height: 21.82px;">
+    <svg class="icon-play"  viewBox="0 0 19 21.82"><path fill-rule="evenodd" d="M0 0L0.02 21.82L18.99 10.9Z M1.4 19.35L1.42 2.48L16.05 10.92Z"/></svg>
+    <svg class="icon-pause" viewBox="0 0 19 21.82"><path fill-rule="evenodd" d="M0 0H6.6V21.82H0Z M1.4 1.4V20.42H5.2V1.4Z M12.4 0H19V21.82H12.4Z M13.8 1.4V20.42H17.6V1.4Z"/></svg>
+  </button>
+  <div data-block="screens" class="control volume" title="Volume: move the mouse left / right" style="left: 996px; top: 132.9px; width: 92.2px; height: 18.43px;"></div>
+
+  <!-- a 30-second excerpt plays here; the full film is on Vimeo (opens in a new tab) -->
+  <a href="https://vimeo.com/user255861607/cognitioninmotion" target="_blank" rel="noopener" class="label watch" style="left: 50px; top: 135.7px;"><span class="u">Watch the full film on Vimeo</span> ↗</a>
+
+  <!-- the shared soundtrack (loops) -->
+  <audio src="video/soundtrack.mp3" loop preload="auto"></audio>
+
+  <!-- THE THREE SCREENS. Each frame has the same shape as the videos (3 : 2, 600 x 400),
+       so the whole video fits, nothing is cut, no black bars.
+       Left frame on the left margin (x 50), middle frame centred (centre 720),
+       right frame on the right margin (ends at 1390). They all sit on their labels. -->
+  <div class="screens" style="left: 0; top: 0; width: 1440px; height: 900px; pointer-events: none;">
+    <div data-block="screens" class="video-frame" style="left: 50px; top: 270.6px; width: 424px; height: 282.7px;">
+      <video src="video/perception.mp4" poster="img/cognition/perception.webp" muted loop playsinline></video>
+    </div>
+    <div data-block="screens" class="video-frame" style="left: 508px; top: 270.6px; width: 424px; height: 282.7px;">
+      <video src="video/cognition.mp4" poster="img/cognition/cognition.webp" muted loop playsinline></video>
+    </div>
+    <div data-block="screens" class="video-frame" style="left: 966px; top: 270.6px; width: 424px; height: 282.7px;">
+      <video src="video/organization.mp4" poster="img/cognition/organization.webp" muted loop playsinline></video>
+    </div>
+  </div>
+
+  <!-- screen names -->
+  <p data-block="screens" class="label" style="left: 50px;  top: 554.48px;">Perception</p>
+  <p data-block="screens" class="label" style="left: 508px; top: 554.48px;">Cognition</p>
+  <p data-block="screens" class="label" style="left: 966px; top: 554.48px;">Organization</p>
+
+  <!-- small texts under each screen -->
+  <p data-block="screens" class="small lines" style="left: 190px;  top: 578.44px; width: 284px;">
+    Shows everyday environments and<br>
+    sensory inputs. It represents the<br>
+    raw stream of what I see.
+  </p>
+  <p data-block="screens" class="small lines" style="left: 648px;  top: 578.44px; width: 284px;">
+    The overall form represents a<br>
+    brainwave. The appearing and<br>
+    disappearing squares act as thoughts<br>
+    and information, scattered and<br>
+    constantly shifting.
+  </p>
+  <p data-block="screens" class="small lines" style="left: 1106px; top: 578.44px; width: 284px;">
+    It strips everything down to text.<br>
+    It shows digitally rendered versions<br>
+    of notes and affirmations based on my<br>
+    real notebooks. It represents the<br>
+    act of arranging scattered thoughts<br>
+    into structure.
+  </p>
+
+  <p class="description lines" style="left: 50px; top: 687.13px; width: 390px;">
+    A three-screen video<br>
+    installation, made within an<br>
+    assigned resolution and frame<br>
+    rate of 600 × 400 px, 16 fps.<br>
+    The screens show perception,<br>
+    organization and cognition, with<br>
+    one shared soundtrack.
+  </p>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LRB Newspaper · Mikee Santos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  LRB-NEWSPAPER.HTML — layout v2, pages 13 to 15 (one page on the website).
+  The left side (title + text) stays still.
+  The right side (the newspaper) scrolls.
+  Click a newspaper page = its spread (both pages) opens fullscreen. Pinch to zoom, click or Esc to close.
+-->
+
+<main class="stage">
+
+  <!-- "Mikee" top right = back to the homepage -->
+  <a href="index.html" class="mikee on-top" style="left: 1346px; top: 45.6px; width: 54px;"><span class="u">Mikee</span></a>
+
+  <h1 class="title" style="left: 50px; top: 38.01px;">LRB Newspaper</h1>
+
+  <p class="description lines" style="left: 50px; top: 615.13px; width: 490px;">
+    An eight-page broadsheet based on Ian<br>
+    Hacking’s London Review of Books essay<br>
+    “How Shall We Repaint the Kitchen?”.<br>
+    Expanded with texts and elements from the<br>
+    book Cognitive Variations: Reflections on<br>
+    the Unity and Diversity of the Human Mind<br>
+    by G. E. R. Lloyd. Text on a five-column<br>
+    grid, nature growing across the pages on<br>
+    a four-column grid: two structures that<br>
+    overlap, like nature and nurture.
+  </p>
+
+  <!-- THE RIGHT SIDE THAT SCROLLS.
+       Positions inside it are measured from its own left edge (X 586.6 on the page). -->
+  <div data-anchor="fill" class="scroller" style="left: 586.6px; top: 0; width: 814.1px; height: 900px;">
+    <!-- pages 1 + 2 -->
+    <img src="img/lrb/page-1.webp" alt="Newspaper page 1" style="left: 0.7px;   top: 148.5px;  width: 401.4px; height: 567.3px;">
+    <img src="img/lrb/page-2.webp" alt="Newspaper page 2" style="left: 402px;   top: 148.5px;  width: 401.4px; height: 567.3px;">
+    <!-- pages 3 + 4 -->
+    <img src="img/lrb/page-3.webp" alt="Newspaper page 3" style="left: 0.7px;   top: 742.5px;  width: 406.7px; height: 574.9px;">
+    <img src="img/lrb/page-4.webp" alt="Newspaper page 4" style="left: 407.4px; top: 742.5px;  width: 406.7px; height: 574.9px;">
+    <!-- pages 5 + 6 -->
+    <img src="img/lrb/page-5.webp" alt="Newspaper page 5" style="left: 0;       top: 1354.5px; width: 406.7px; height: 574.8px;">
+    <img src="img/lrb/page-6.webp" alt="Newspaper page 6" style="left: 406.7px; top: 1354.5px; width: 406.7px; height: 574.8px;">
+    <!-- pages 7 + 8 -->
+    <img src="img/lrb/page-7.webp" alt="Newspaper page 7" style="left: 0;       top: 1961.8px; width: 406.7px; height: 574.8px;">
+    <img src="img/lrb/page-8.webp" alt="Newspaper page 8" style="left: 406.7px; top: 1961.8px; width: 406.7px; height: 574.8px;">
+    <!-- empty space at the bottom (so the last pages can scroll up) -->
+    <div style="left: 0; top: 2536.6px; width: 1px; height: 163.3px;"></div>
+  </div>
+
+</main>
+
+<!-- the fullscreen view (outside the stage, so it fills the whole screen) -->
+<div class="fullscreen-view"><div class="spread"><img class="left" src="" alt=""><img class="right" src="" alt=""></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>

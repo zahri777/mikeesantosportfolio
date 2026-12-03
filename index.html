@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mikee Santos</title>
+  <meta name="description" content="Graphic designer at ArtEZ, Arnhem. Print, typography and moving image.">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- INTRO OR NOT? The yellow intro plays when the website is opened
+       and on every refresh. It is skipped when you come back to the homepage
+       from another page of the site (clicking "Mikee Santos" / "Mikee",
+       or the back button). script.js leaves a note ("came-from-site")
+       when you click a link inside the site; this reads it and removes it.
+       This runs first, so the yellow never flashes. -->
+  <script>
+    (function () {
+      var note = null;
+      try { note = sessionStorage.getItem("came-from-site"); sessionStorage.removeItem("came-from-site"); } catch (e) {}
+      var nav = performance.getEntriesByType("navigation")[0];
+      var reload = nav && nav.type === "reload";
+      if (note && !reload) {
+        document.documentElement.classList.add("no-intro");
+      }
+    })();
+  </script>
+</head>
+<body class="intro-playing">
+
+<!-- THE INTRO (plays on every refresh, like jacobmckee.com):
+     a yellow screen with your name, it fades away when the page is loaded,
+     then every text gets an underline that grows from its centre and
+     disappears again from its centre. See script.js part 6 + style.css part 7. -->
+<div class="intro" aria-hidden="true"><span>Mikee Santos</span></div>
+
+<!--
+  =====================================================================
+  INDEX.HTML — the HOMEPAGE (layout v2, page 1 to 7)
+
+  Every element uses the numbers from InDesign:
+      style="left: X px; top: Y px; width: W px; height: H px;"
+  Hover a project = its images appear (pages 2 to 7 in InDesign).
+  Click a project = its page opens.
+  class="intro-line u" = this text gets the underline in the intro.
+  =====================================================================
+-->
+
+<main class="stage">
+
+  <!-- your name -->
+  <a href="index.html" class="name-big" style="left: 9px; top: 30.44px;"><span class="intro-line u">Mikee Santos</span></a>
+
+  <!-- About and Contact (right side) -->
+  <a href="about.html"   class="nav-big hover-line" style="left: 1234px;   top: 154.57px; width: 166px;"><span class="intro-line u">About</span></a>
+  <a href="contact.html" class="nav-big hover-line" style="left: 1194.2px; top: 803.71px; width: 205.8px;"><span class="intro-line u">Contact</span></a>
+
+  <!-- THE PROJECT LIST
+       data-show = which image group appears when you hover it (see below) -->
+  <nav class="project-list" style="left: 102px; top: 308.84px; width: 279.8px;">
+    <a href="punctuation-posters.html" data-show="punctuation"><span class="intro-line u">Punctuation Posters</span></a>
+    <a href="the-notebook.html"        data-show="notebook"><span class="intro-line u">The Notebook</span></a>
+    <a href="cognition-in-motion.html" data-show="cognition"><span class="intro-line u">Cognition in Motion</span></a>
+    <a href="lrb-newspaper.html"       data-show="lrb"><span class="intro-line u">LRB Newspaper</span></a>
+    <a href="gratis.html"              data-show="gratis"><span class="intro-line u">Gratis</span></a>
+    <a href="diwa.html"                data-show="diwa"><span class="intro-line u">DIWA</span></a>
+  </nav>
+
+
+  <!-- ===================== HOVER IMAGES (hidden until you hover) ===================== -->
+
+  <!-- page 2: Punctuation Posters -->
+  <div class="hover-group" data-group="punctuation">
+    <img src="img/punctuation/thumb-1.webp" alt="" style="left: 917.4px;  top: 508.3px; width: 98.6px; height: 139.5px;">
+    <img src="img/punctuation/thumb-2.webp" alt="" style="left: 1021.5px; top: 508.3px; width: 98.6px; height: 139.5px;">
+    <img src="img/punctuation/thumb-3.webp" alt="" style="left: 1126.4px; top: 508.3px; width: 98.6px; height: 139.5px;">
+  </div>
+
+  <!-- page 3: The Notebook (a column of small photos) -->
+  <div class="hover-group" data-group="notebook">
+    <img src="img/notebook/kernels-of-corn-as-a-final-offer.webp" alt="" style="left: 1120.8px; top: 341.6px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/scratching-on-this-thing.webp"         alt="" style="left: 1120.8px; top: 371.8px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/puzzle-piece.webp"                     alt="" style="left: 1120.8px; top: 402px;   width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/is-that-light.webp"                    alt="" style="left: 1120.8px; top: 432.2px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/gangster-emblems.webp"                 alt="" style="left: 1120.8px; top: 462.4px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/higher-monkeys.webp"                   alt="" style="left: 1120.8px; top: 492.9px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/ransom.webp"                           alt="" style="left: 1120.8px; top: 523.4px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/a-text-on-translating.webp"            alt="" style="left: 1120.8px; top: 553.9px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/sweating-too-much.webp"                alt="" style="left: 1120.8px; top: 584.4px; width: 49.2px; height: 27.7px;">
+    <img src="img/notebook/simple-bells.webp"                     alt="" style="left: 1120.8px; top: 614.9px; width: 49.2px; height: 29.5px;">
+    <img src="img/notebook/this-was-not-blank.webp"               alt="" style="left: 1120.8px; top: 647.2px; width: 49.2px; height: 27.7px;">
+  </div>
+
+  <!-- page 4: Cognition in Motion (the three screens) -->
+  <div class="hover-group" data-group="cognition">
+    <img src="img/cognition/perception.webp"   alt="" style="left: 709px; top: 500px; width: 82.7px; height: 54.7px;">
+    <img src="img/cognition/cognition.webp"    alt="" style="left: 821px; top: 500px; width: 82.7px; height: 54.6px;">
+    <img src="img/cognition/organization.webp" alt="" style="left: 933px; top: 500px; width: 82.7px; height: 54.8px;">
+  </div>
+
+  <!-- page 5: LRB Newspaper -->
+  <div class="hover-group" data-group="lrb">
+    <img src="img/lrb/page-1.webp" alt="" style="left: 842.1px; top: 520px; width: 98.7px; height: 139.5px;">
+  </div>
+
+  <!-- page 6: Gratis -->
+  <div class="hover-group" data-group="gratis">
+    <img src="img/gratis-still.webp" alt="" style="left: 540px; top: 251.1px; width: 138px; height: 91.7px;">
+  </div>
+
+  <!-- page 7: DIWA -->
+  <div class="hover-group" data-group="diwa">
+    <img src="img/diwa-still.webp" alt="" style="left: 655px; top: 484.7px; width: 130px; height: 72.9px;">
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
